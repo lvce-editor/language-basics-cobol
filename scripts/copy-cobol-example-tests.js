@@ -1,14 +1,7 @@
 // @ts-nocheck
 
 import { execFile } from 'node:child_process'
-import {
-  mkdtemp,
-  mkdir,
-  readdir,
-  readFile,
-  rm,
-  writeFile,
-} from 'node:fs/promises'
+import { mkdtemp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path, { dirname, extname, relative } from 'node:path'
 import { tmpdir } from 'node:os'
 import { promisify } from 'node:util'
@@ -40,8 +33,7 @@ const sources = [
   },
   {
     name: 'aws-carddemo',
-    repoUrl:
-      'https://github.com/aws-samples/aws-mainframe-modernization-carddemo',
+    repoUrl: 'https://github.com/aws-samples/aws-mainframe-modernization-carddemo',
     repoFolder: 'aws-mainframe-modernization-carddemo',
     prefix: 'aws-carddemo',
     includeDirectories: [
@@ -61,10 +53,7 @@ const sources = [
     repoUrl: 'https://github.com/uwol/proleap-cobol-parser',
     repoFolder: 'proleap-cobol-parser',
     prefix: 'proleap-cobol-parser',
-    includeDirectories: [
-      'src/test/resources/io/proleap/cobol/ast',
-      'src/test/resources/io/proleap/cobol/preprocessor',
-    ],
+    includeDirectories: ['src/test/resources/io/proleap/cobol/ast', 'src/test/resources/io/proleap/cobol/preprocessor'],
   },
 ]
 
@@ -124,13 +113,9 @@ const writeTestFiles = async (allFiles, repoRoot, prefix, seenNames) => {
 
 const cloneRepository = async (source, tempRoot) => {
   const repoPath = path.join(tempRoot, source.repoFolder)
-  await execFileAsync(
-    'git',
-    ['clone', '--depth', '1', source.repoUrl, repoPath],
-    {
-      cwd: tempRoot,
-    },
-  )
+  await execFileAsync('git', ['clone', '--depth', '1', source.repoUrl, repoPath], {
+    cwd: tempRoot,
+  })
   return repoPath
 }
 
