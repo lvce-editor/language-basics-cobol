@@ -14,6 +14,7 @@
     "update-test-cases": "node ./scripts/copy-cobol-example-tests.js"
   },
   "prettier": {
+    "printWidth": 150,
     "semi": false,
     "singleQuote": true
   },
